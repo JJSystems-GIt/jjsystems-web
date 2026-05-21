@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JJ Systems — Automatitza reserves i cites del teu negoci amb IA</title>
+    <meta name="description" content="Sistemes d'automatització amb IA per a negocis locals. Responem, validem i tanquem reserves i cites per WhatsApp 24/7 de forma 100% autònoma.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0e1a;
+            --bg-dark-secondary: #0f1424;
+            --bg-light: #f5f6f8;
+            --bg-white: #ffffff;
+            --text-white: #ffffff;
+            --text-light: #b0b8cc;
+            --text-dark: #1a1f36;
+            --text-muted: #6b7394;
+            --accent-blue: #2d7ff9;
+            --accent-blue-hover: #1a6ae0;
+            --accent-blue-glow: rgba(45, 127, 249, 0.25);
+            --border-light: #e2e5ed;
+            --border-dark: #1e2440;
+            --pricing-bg: #111730;
+            --whatsapp-green: #25D366;
+            --whatsapp-dark: #0b141a;
+            --whatsapp-bubble-out: #005c4b;
+            --whatsapp-bubble-in: #202c33;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ==================== NAVBAR ==================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease, backdrop-filter 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 14, 26, 0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .logo-mark {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.75rem;
+            color: var(--text-white);
+            letter-spacing: -0.5px;
+        }
+
+        .logo-mark span {
+            color: var(--accent-blue);
+        }
+
+        .nav-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.5rem;
+            background: var(--accent-blue);
+            color: var(--text-white);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-blue-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px var(--accent-blue-glow);
+        }
+
+        /* ==================== HERO ==================== */
+        .hero {
+            background: var(--bg-dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -20%;
+            width: 70%;
+            height: 120%;
+            background: radial-gradient(ellipse, rgba(45, 127, 249, 0.06) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            font-weight: 700;
+            color: var(--text-white);
+            line-height: 1.12;
+            letter-spacing: -1.5px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.7;
+            max-width: 440px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 2rem;
+            background: var(--accent-blue);
+            color: var(--text-white);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+        }
+
+        .hero-cta:hover {
+            background: var(--accent-blue-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-blue-glow);
+        }
+
+        .hero-cta svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* WhatsApp Phone Mockup */
+        .phone-container {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .phone-frame {
+            width: 320px;
+            background: var(--whatsapp-dark);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+            position: relative;
+        }
+
+        .phone-notch {
+            height: 36px;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+        }
+
+        .phone-time {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-white);
+        }
+
+        .phone-icons {
+            display: flex;
+            gap: 4px;
+        }
+
+        .phone-icons span {
+            width: 16px;
+            height: 10px;
+            display: block;
+        }
+
+        .wa-header {
+            background: #1f2c34;
+            padding: 0.6rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .wa-back {
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .wa-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-blue), #1a6ae0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 0.75rem;
+        }
+
+        .wa-contact-info {
+            flex: 1;
+        }
+
+        .wa-contact-name {
+            color: var(--text-white);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .wa-verified {
+            width: 14px;
+            height: 14px;
+            fill: var(--accent-blue);
+        }
+
+        .wa-contact-status {
+            color: var(--text-light);
+            font-size: 0.7rem;
+        }
+
+        .wa-chat {
+            padding: 1rem 0.75rem;
+            min-height: 340px;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            background: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3Cpattern id='p' width='40' height='40' patternUnits='userSpaceOnUse'%3E%3Cpath d='M20 0v40M0 20h40' stroke='%23ffffff' stroke-width='0.3' opacity='0.02'/%3E%3C/pattern%3E%3C/defs%3E%3Crect fill='%230b141a' width='200' height='200'/%3E%3Crect fill='url(%23p)' width='200' height='200'/%3E%3C/svg%3E");
+        }
+
+        .wa-bubble {
+            max-width: 82%;
+            padding: 0.55rem 0.7rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            position: relative;
+            animation: bubbleIn 0.4s ease-out backwards;
+        }
+
+        @keyframes bubbleIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .wa-bubble:nth-child(1) { animation-delay: 0.3s; }
+        .wa-bubble:nth-child(2) { animation-delay: 0.8s; }
+        .wa-bubble:nth-child(3) { animation-delay: 1.4s; }
+        .wa-bubble:nth-child(4) { animation-delay: 2s; }
+
+        .wa-bubble-out {
+            background: var(--whatsapp-bubble-out);
+            color: #e9edef;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .wa-bubble-in {
+            background: var(--whatsapp-bubble-in);
+            color: #e9edef;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .wa-bubble-time {
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.45);
+            text-align: right;
+            margin-top: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 3px;
+        }
+
+        .wa-check {
+            color: #53bdeb;
+            font-size: 0.7rem;
+        }
+
+        .wa-confirmation {
+            background: var(--whatsapp-bubble-in);
+            color: #e9edef;
+            border-left: 3px solid var(--accent-blue);
+            padding: 0.6rem 0.75rem;
+        }
+
+        .wa-confirmation strong {
+            color: var(--accent-blue);
+        }
+
+        .wa-input {
+            background: #1f2c34;
+            padding: 0.6rem 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .wa-input-field {
+            flex: 1;
+            background: #2a3942;
+            border-radius: 20px;
+            padding: 0.5rem 1rem;
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        .wa-input-icons {
+            display: flex;
+            gap: 0.6rem;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* ==================== TRUST BAR ==================== */
+        .trust-bar {
+            background: var(--bg-white);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .trust-bar p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            margin-bottom: 2rem;
+        }
+
+        .trust-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .trust-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .trust-logo:hover {
+            opacity: 0.8;
+        }
+
+        .trust-logo-name {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .trust-logo-sub {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .trust-logo-bordered {
+            border: 1.5px solid var(--text-dark);
+            padding: 0.4rem 1rem;
+        }
+
+        /* ==================== PROBLEM / SOLUTION ==================== */
+        .problem-solution {
+            background: var(--bg-light);
+            padding: 5rem 2rem;
+        }
+
+        .ps-inner {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .ps-card {
+            padding: 2.5rem;
+            border-radius: 16px;
+            background: var(--bg-white);
+            border: 1px solid var(--border-light);
+        }
+
+        .ps-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .ps-label-problem {
+            color: var(--accent-blue);
+        }
+
+        .ps-label-solution {
+            color: var(--accent-blue);
+        }
+
+        .ps-card h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.25;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .ps-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.65;
+        }
+
+        /* ==================== HOW IT WORKS ==================== */
+        .how-it-works {
+            background: var(--bg-white);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .how-it-works h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 3rem;
+            letter-spacing: -0.5px;
+        }
+
+        .steps {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 1.5rem;
+            max-width: 950px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 220px;
+            max-width: 280px;
+            background: var(--bg-light);
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-align: left;
+            border: 1px solid var(--border-light);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .step:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.06);
+        }
+
+        .step-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 0.75rem;
+        }
+
+        .step-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border-light);
+        }
+
+        .step-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--accent-blue);
+            fill: none;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .step h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.55;
+        }
+
+        .step-arrow {
+            display: flex;
+            align-items: center;
+            padding-top: 3.5rem;
+            color: var(--border-light);
+            font-size: 1.5rem;
+        }
+
+        /* ==================== PRICING ==================== */
+        .pricing {
+            background: var(--bg-dark);
+            padding: 5rem 2rem;
+            text-align: center;
+        }
+
+        .pricing-card {
+            max-width: 680px;
+            margin: 0 auto;
+            background: var(--pricing-bg);
+            border-radius: 20px;
+            padding: 3rem;
+            border: 1px solid var(--border-dark);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+        }
+
+        .pricing-column {
+            text-align: center;
+        }
+
+        .pricing-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--accent-blue);
+            margin-bottom: 0.75rem;
+        }
+
+        .pricing-desc {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .pricing-amount {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--text-white);
+            line-height: 1;
+        }
+
+        .pricing-amount span {
+            font-size: 1.8rem;
+        }
+
+        .pricing-period {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .pricing-cta-wrapper {
+            grid-column: 1 / -1;
+            padding-top: 0.5rem;
+        }
+
+        .pricing-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 1rem 2.5rem;
+            background: var(--accent-blue);
+            color: var(--text-white);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.25s ease;
+            letter-spacing: 0.2px;
+        }
+
+        .pricing-cta:hover {
+            background: var(--accent-blue-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-blue-glow);
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: var(--bg-dark-secondary);
+            padding: 2rem;
+            border-top: 1px solid var(--border-dark);
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .footer-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--text-white);
+        }
+
+        .footer-logo-sub {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+
+        .footer-center {
+            text-align: center;
+        }
+
+        .footer-email {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+
+        .footer-email:hover {
+            color: var(--accent-blue);
+        }
+
+        .footer-tagline {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .footer-legal {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-decoration: none;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .footer-legal:hover {
+            color: var(--text-light);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+
+            .hero-text p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .phone-frame {
+                width: 280px;
+            }
+
+            .ps-inner {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .step-arrow {
+                display: none;
+            }
+
+            .step {
+                max-width: 100%;
+            }
+
+            .pricing-card {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 2rem;
+            }
+
+            .trust-logos {
+                gap: 2rem;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .navbar {
+                padding: 1rem 1.25rem;
+            }
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <div class="logo-mark">J<span>J</span></div>
+        </a>
+        <a href="https://wa.me/34XXXXXXXXX?text=Hola%2C%20vull%20veure%20una%20demo%20del%20bot%20de%20reserves" class="nav-cta" target="_blank" rel="noopener">
+            Sol·licitar Demo
+        </a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-text">
+                <h1>No perdis cap reserva mentre la teva cuina està funcionant.</h1>
+                <p>Sistemes d'automatització amb IA per a negocis locals. Responem, validem i tanquem reserves i cites per WhatsApp 24/7 de forma 100% autònoma.</p>
+                <a href="https://wa.me/34XXXXXXXXX?text=Hola%2C%20vull%20veure%20una%20demo%20del%20bot%20de%20reserves" class="hero-cta" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    Prova la demo per WhatsApp
+                </a>
+            </div>
+
+            <!-- PHONE MOCKUP -->
+            <div class="phone-container">
+                <div class="phone-frame">
+                    <div class="phone-notch">
+                        <span class="phone-time">9:41</span>
+                        <div class="phone-icons">
+                            <svg width="16" height="12" viewBox="0 0 16 12" fill="white"><rect x="0" y="6" width="3" height="6" rx="0.5"/><rect x="4.5" y="4" width="3" height="8" rx="0.5"/><rect x="9" y="2" width="3" height="10" rx="0.5"/><rect x="13.5" y="0" width="2.5" height="12" rx="0.5" opacity="0.35"/></svg>
+                        </div>
+                    </div>
+
+                    <div class="wa-header">
+                        <span class="wa-back">
+                            <svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2L2 8l6 6"/></svg>
+                            12
+                        </span>
+                        <div class="wa-avatar">🍽</div>
+                        <div class="wa-contact-info">
+                            <div class="wa-contact-name">
+                                La Teva Cuina
+                                <svg class="wa-verified" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" fill="currentColor"/></svg>
+                            </div>
+                            <div class="wa-contact-status">en línia</div>
+                        </div>
+                    </div>
+
+                    <div class="wa-chat">
+                        <div class="wa-bubble wa-bubble-out">
+                            Hola! Tenim disponibilitat demà a les 21h per a 4 persones?
+                            <div class="wa-bubble-time">20:35 <span class="wa-check">✓✓</span></div>
+                        </div>
+
+                        <div class="wa-bubble wa-bubble-in">
+                            Hola! Sí, tenim disponibilitat demà a les 21:00 per a 4 persones. Vols que confirmi la reserva?
+                            <div class="wa-bubble-time">20:35</div>
+                        </div>
+
+                        <div class="wa-bubble wa-bubble-out">
+                            Sí, si us plau.
+                            <div class="wa-bubble-time">20:36 <span class="wa-check">✓✓</span></div>
+                        </div>
+
+                        <div class="wa-bubble wa-bubble-in wa-confirmation">
+                            <strong>✅ Reserva confirmada!</strong><br>
+                            Nom: Marc López<br>
+                            Data: Demà, 25 de maig<br>
+                            Hora: 21:00<br>
+                            Comensals: 4 persones<br><br>
+                            T'hem enviat el tiquet digital.<br>
+                            Moltes gràcies!
+                            <div class="wa-bubble-time">20:36</div>
+                        </div>
+                    </div>
+
+                    <div class="wa-input">
+                        <span style="color: var(--text-light); font-size: 1.2rem;">+</span>
+                        <div class="wa-input-field">Missatge</div>
+                        <div class="wa-input-icons">
+                            <span>📷</span>
+                            <span>🎤</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST BAR -->
+    <section class="trust-bar fade-up">
+        <p>Confien en la nostra infraestructura:</p>
+        <div class="trust-logos">
+            <div class="trust-logo">
+                <span class="trust-logo-name">LA BOQUERIA</span>
+                <span class="trust-logo-sub">RESTAURANT</span>
+            </div>
+            <div class="trust-logo">
+                <span class="trust-logo-name" style="letter-spacing: 4px;">CLÍNICA EIXAMPLE</span>
+                <span class="trust-logo-sub">CENTRE DENTAL</span>
+            </div>
+            <div class="trust-logo">
+                <div class="trust-logo-bordered">
+                    <span class="trust-logo-name" style="letter-spacing: 5px;">FORMA</span>
+                </div>
+                <span class="trust-logo-sub">FITNESS & GYM</span>
+            </div>
+            <div class="trust-logo">
+                <span class="trust-logo-name" style="letter-spacing: 3px;">TALLENTS</span>
+                <span class="trust-logo-sub">PERRUQUERIA</span>
+            </div>
+            <div class="trust-logo">
+                <span class="trust-logo-name">SANTAMARÍA</span>
+                <span class="trust-logo-sub">GHOST KITCHEN</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEM / SOLUTION -->
+    <section class="problem-solution">
+        <div class="ps-inner">
+            <div class="ps-card fade-up">
+                <div class="ps-label ps-label-problem">EL PROBLEMA</div>
+                <h2>El telèfon sona, però tu estàs atenent clients.</h2>
+                <p>Cada WhatsApp no contestat a temps és una cita perduda, una reserva buida o un client que se'n va a la competència.</p>
+            </div>
+            <div class="ps-card fade-up" style="transition-delay: 0.15s;">
+                <div class="ps-label ps-label-solution">LA SOLUCIÓ</div>
+                <h2>Connectem la teva línia a la nostra infraestructura d'IA.</h2>
+                <p>El nostre bot entén el llenguatge natural, revisa la teva disponibilitat i confirma reserves o cites directament a la teva base de dades.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-it-works">
+        <h2 class="fade-up">Com funciona</h2>
+        <div class="steps">
+            <div class="step fade-up">
+                <div class="step-number">01</div>
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <h3>Recepció</h3>
+                <p>El client envia un missatge sol·licitant taula.</p>
+            </div>
+            <div class="step-arrow fade-up">→</div>
+            <div class="step fade-up" style="transition-delay: 0.15s;">
+                <div class="step-number">02</div>
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                </div>
+                <h3>Processament IA</h3>
+                <p>Extraiem data, hora i comensals en mil·lisegons.</p>
+            </div>
+            <div class="step-arrow fade-up">→</div>
+            <div class="step fade-up" style="transition-delay: 0.3s;">
+                <div class="step-number">03</div>
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </div>
+                <h3>Confirmació</h3>
+                <p>Es registra al sistema i s'envia el tiquet digital.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="pricing">
+        <div class="pricing-card fade-up">
+            <div class="pricing-column">
+                <div class="pricing-label">SETUP FEE</div>
+                <div class="pricing-desc">Configuració inicial<br>i integració</div>
+                <div class="pricing-amount">450<span>€</span></div>
+                <div class="pricing-period">pagament únic</div>
+            </div>
+            <div class="pricing-column">
+                <div class="pricing-label">MANTENIMENT SAAS</div>
+                <div class="pricing-desc">Hosting, base de dades<br>i actualitzacions</div>
+                <div class="pricing-amount">60<span>€</span></div>
+                <div class="pricing-period">/ mes</div>
+            </div>
+            <div class="pricing-cta-wrapper">
+                <a href="https://wa.me/34XXXXXXXXX?text=Hola%2C%20vull%20programar%20l'onboarding%20del%20bot%20de%20reserves" class="pricing-cta" target="_blank" rel="noopener">
+                    Programar Onboarding
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <div>
+                    <div class="footer-logo">JJ SYSTEMS</div>
+                    <div class="footer-logo-sub">Building Digital Systems.</div>
+                </div>
+            </div>
+            <div class="footer-center">
+                <a href="mailto:contacte@jjsystems.es" class="footer-email">contacte@jjsystems.es</a>
+                <div class="footer-tagline">Desenvolupat per enginyers de programari a Barcelona.</div>
+            </div>
+            <a href="#" class="footer-legal">
+                Avís Legal
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // Fade-up on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
